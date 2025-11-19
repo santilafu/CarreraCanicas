@@ -1,13 +1,37 @@
-//TIP Para <b>ejecutar</b> el código, pulsar <shortcut actionId="Run"/> o
-// Haz clic en el ícono <icon src="AllIcons.Actions.Execute"/> del margen.
-void main() {
-    //TIP Pulsa <shortcut actionId="ShowIntentionActions"/> con tu cursor en el texto resaltado
-    // para ver cómo IntelliJ IDEA sugiere corregirlo.
-    IO.println(String.format("Hello and welcome!"));
-
-    for (int i = 1; i <= 5; i++) {
-        //TIP Presione <shortcut actionId="Debug"/> para iniciar la depuración de su código. Hemos creado un punto de interrupción <icon src="AllIcons.Debugger.Db_set_breakpoint"/>
-        // para ti, pero siempre puedes añadir más pulsando <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+//Clase Principal
+public class Principal {
+    public static void main(String[] args) {
+        //Creamos las canicas
+        Canica canica1 = new Canica("Canica 1");
+        Canica canica2 = new Canica("Canica 2");
+        Canica canica3 = new Canica("Canica 3");
+        Canica canica4 = new Canica("Canica 4");
+        //Iniciamos las canicas
+        canica1.start();
+        canica2.start();
+        canica3.start();
+        canica4.start();
+        //Esperamos a que terminen las canicas
+        try {
+            canica1.join();
+            canica2.join();
+            canica3.join();
+            canica4.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        //Elegimos al ganador
+        Canica ganadora = canica1;
+        if (canica2.getTotalRecorrido() > ganadora.getTotalRecorrido()) {
+            ganadora = canica2;
+        }
+        if (canica3.getTotalRecorrido() > ganadora.getTotalRecorrido()) {
+            ganadora = canica3;
+        }
+        if (canica4.getTotalRecorrido() > ganadora.getTotalRecorrido()) {
+            ganadora = canica4;
+        }
+        //Mostramos el ganador
+        System.out.println("La canica ganadora es: " + ganadora.getNombre() + " con un recorrido de " + ganadora.getTotalRecorrido() + " centímetros.");
     }
 }
